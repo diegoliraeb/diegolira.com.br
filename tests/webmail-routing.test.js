@@ -34,3 +34,17 @@ test('exported application has subpath-safe assets and a login backend',()=>{
   assert.ok(existsSync(new URL('../api/webmail-auth.js',import.meta.url)));
   assert.ok(existsSync(new URL('../api/webmail-ai.js',import.meta.url)));
 });
+
+test('real estate domains serve the Buriti page without replacing the portfolio',()=>{
+  for(const host of ['diegoliraimoveis.com.br','www.diegoliraimoveis.com.br']) {
+    for(const path of ['/','/buriti','/buriti/','/buriti-garden-prime/']) assert.equal(destination(host,path),'/imoveis/index.html');
+    assert.equal(destination(host,'/api/webmail-auth'),undefined);
+  }
+  for(const host of ['diegolira.com.br','www.diegolira.com.br']) assert.equal(destination(host,'/'),'/index.html');
+  const page=readFileSync(new URL('../public/imoveis/index.html',import.meta.url),'utf8');
+  assert.ok(page.includes('5582982223895'));
+  assert.ok(page.includes('Centro Gastronômico da Massagueira'));
+  assert.ok(!page.includes('Super Massagueira'));
+  const main=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');
+  assert.ok(main.includes('href="https://diegoliraimoveis.com.br"'));
+});

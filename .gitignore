@@ -7,3 +7,9 @@ dist/
 !.env.example
 *.local
 .vercel
+
+# Generated media stays local; preserve editable video sources.
+output/*
+!output/buriti/
+output/buriti/*
+!output/buriti/project/

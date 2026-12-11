@@ -1,6 +1,20 @@
 {
   "routes": [
     {
+      "src": "/(?:buriti|buriti/|buriti-garden-prime|buriti-garden-prime/)?",
+      "has": [{ "type": "host", "value": "diegoliraimoveis.com.br" }],
+      "dest": "/imoveis/index.html"
+    },
+    {
+      "src": "/(?:buriti|buriti/|buriti-garden-prime|buriti-garden-prime/)?",
+      "has": [{ "type": "host", "value": "www.diegoliraimoveis.com.br" }],
+      "dest": "/imoveis/index.html"
+    },
+    {
+      "src": "/imoveis(?:/buriti)?/?",
+      "dest": "/imoveis/index.html"
+    },
+    {
       "src": "/webmail/(.*)",
       "headers": {
         "X-Robots-Tag": "noindex, nofollow",
